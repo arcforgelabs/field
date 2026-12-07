@@ -59,7 +59,7 @@ jobs:
           fetch-tags: true
 
       - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.22.1"
 
@@ -144,7 +144,7 @@ jobs:
         id: app-token
         if: steps.commit.outputs.changed == 'true' && vars.GH_APP_ID != ''
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           app-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -155,7 +155,7 @@ jobs:
       - name: Create pull request token (fallback App)
         id: app-token-fallback
         if: (steps.commit.outputs.changed == 'true' && vars.GH_APP_ID != '') && steps.app-token.outcome == 'failure' && vars.GH_APP_ID_FALLBACK != ''
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           app-id: ${{ vars.GH_APP_ID_FALLBACK }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
